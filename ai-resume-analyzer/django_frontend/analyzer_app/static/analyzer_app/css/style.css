@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    /* Light Mode Variables (Default) */
+    --bg-color: #f4f7f6;
+    --text-color: #333333;
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    --nav-shadow: rgba(0, 0, 0, 0.1);
+    --nav-text: #333333;
+    --main-bg: #ffffff;
+    --main-border: #e0e0e0;
+    --main-shadow: rgba(0, 0, 0, 0.1);
+    --heading-color: #111111;
+    --msg-bg: #fff3cd;
+    --msg-text: #856404;
+    --msg-border: #ffeeba;
+    --msg-err-bg: #f8d7da;
+    --msg-err-text: #721c24;
+    --msg-err-border: #f5c6cb;
+    --label-color: #555555;
+    --input-bg: #ffffff;
+    --input-border: #cccccc;
+    --input-text: #333333;
+    --file-btn-bg: #e0e0e0;
+    --file-btn-text: #333333;
+    --file-btn-hover: #cccccc;
+    --th-bg: #f8f9fa;
+    --th-text: #333333;
+    --th-border: #dee2e6;
+    --td-bg: #ffffff;
+    --td-border: #e9ecef;
+    --tr-hover: #f1f3f5;
+    --btn-primary: #3498db;
+    --btn-hover: #2980b9;
+    --btn-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Dark Mode Variables */
+        --bg-color: #121212;
+        --text-color: #e0e0e0;
+        --nav-bg: rgba(30, 30, 30, 0.9);
+        --nav-shadow: rgba(0, 0, 0, 0.3);
+        --nav-text: #e0e0e0;
+        --main-bg: #1e1e1e;
+        --main-border: #333333;
+        --main-shadow: rgba(0, 0, 0, 0.5);
+        --heading-color: #ffffff;
+        --msg-bg: #332b00;
+        --msg-text: #ffda6a;
+        --msg-border: #ffda6a;
+        --msg-err-bg: #4a151b;
+        --msg-err-text: #ffb3b8;
+        --msg-err-border: #ffb3b8;
+        --label-color: #cccccc;
+        --input-bg: #2c2c2c;
+        --input-border: #444444;
+        --input-text: #ffffff;
+        --file-btn-bg: #444444;
+        --file-btn-text: #ffffff;
+        --file-btn-hover: #666666;
+        --th-bg: #333333;
+        --th-text: #ffffff;
+        --th-border: #444444;
+        --td-bg: #2c2c2c;
+        --td-border: #444444;
+        --tr-hover: #3a3a3a;
+    }
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--bg-color);
+    min-height: 100vh;
+    color: var(--text-color);
+}
+
+nav {
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px var(--nav-shadow);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+}
+
+nav a {
+    color: var(--nav-text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--btn-primary);
+}
+
+main {
+    padding: 3rem 2rem;
+    max-width: 800px;
+    margin: 2rem auto;
+    background: var(--main-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--main-shadow);
+    border: 1px solid var(--main-border);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3 {
+    color: var(--heading-color);
+    margin-bottom: 1.5rem;
+}
+
+.messages {
+    background: var(--msg-bg);
+    color: var(--msg-text);
+    padding: 1rem;
+    border-radius: 8px;
+    list-style: none;
+    margin-bottom: 2rem;
+    border-left: 5px solid var(--msg-border);
+}
+
+.messages .error {
+    color: var(--msg-err-text);
+    background: var(--msg-err-bg);
+    border-color: var(--msg-err-border);
+}
+
+.btn, button {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: var(--btn-primary);
+    color: var(--btn-text);
+    text-decoration: none;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover, button:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+}
+
+.btn:active, button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.4);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+form div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    font-weight: 600;
+    color: var(--label-color);
+}
+
+input[type="file"], input[type="text"], input[type="email"], input[type="password"], textarea {
+    padding: 0.8rem;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--input-text);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="file"]::file-selector-button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background: var(--file-btn-bg);
+    color: var(--file-btn-text);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--file-btn-hover);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--btn-primary);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+}
+
+.result-card {
+    background: var(--main-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 5px solid #2ecc71;
+    margin-bottom: 2rem;
+}
+
+.result-card h2 {
+    color: #2ecc71;
+    font-size: 2rem;
+}
+
+.result-card ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.result-card li {
+    margin-bottom: 0.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+table, th, td {
+    border: none;
+}
+
+th {
+    background: var(--th-bg);
+    color: var(--th-text);
+    font-weight: 600;
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--th-border);
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--td-border);
+    background: var(--td-bg);
+}
+
+tr:hover td {
+    background: var(--tr-hover);
+}
+
+table a {
+    color: var(--btn-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+table a:hover {
+    text-decoration: underline;
+}
+
+.auth-container {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.auth-container h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-container form {
+    background: var(--main-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px var(--main-shadow);
+    border: 1px solid var(--main-border);
+}
+
+.auth-container p {
+    text-align: center;
+}

@@ -1,0 +1,30 @@
+{% extends 'analyzer_app/base.html' %}
+
+{% block content %}
+    <h1>Your History</h1>
+    
+    {% if resumes %}
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>File Name</th>
+                    <th>Match Score</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in resumes %}
+                <tr>
+                    <td>{{ item.createdAt|slice:":10" }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.score }}%</td>
+                    <td><a href="{% url 'results' item.id %}">View Details</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You haven't uploaded any resumes yet.</p>
+    {% endif %}
+{% endblock %}

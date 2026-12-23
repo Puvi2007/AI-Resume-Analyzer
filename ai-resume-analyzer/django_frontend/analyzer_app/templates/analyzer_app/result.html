@@ -1,0 +1,33 @@
+{% extends 'analyzer_app/base.html' %}
+
+{% block content %}
+    <h1>Analysis Result</h1>
+    
+    {% if resume %}
+        <div class="result-card">
+            <h2>Match Score: {{ resume.score }}%</h2>
+
+            <h3>Missing Keywords</h3>
+            <ul>
+                {% for keyword in resume.missingKeywords %}
+                    <li>{{ keyword }}</li>
+                {% empty %}
+                    <li>Great job! No missing keywords found.</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Suggestions</h3>
+            <ul>
+                {% for suggestion in resume.suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% empty %}
+                    <li>No specific suggestions at this time.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <p>No result available.</p>
+    {% endif %}
+    
+    <a href="{% url 'upload' %}">Analyze another resume</a>
+{% endblock %}

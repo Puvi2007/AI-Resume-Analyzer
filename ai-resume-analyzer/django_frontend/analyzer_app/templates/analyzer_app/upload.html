@@ -1,0 +1,20 @@
+{% extends 'analyzer_app/base.html' %}
+
+{% block content %}
+    <h1>Upload Resume</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+            <label for="resume">Resume (PDF/DOCX):</label>
+            <input type="file" name="resume" id="resume" required>
+        </div>
+        <div>
+            <label for="job_description">Job Description:</label>
+            <textarea name="job_description" id="job_description" rows="10" required></textarea>
+        </div>
+        <button type="submit">Analyze</button>
+    </form>
+    
+    {% load static %}
+    <script src="{% static 'analyzer_app/js/upload_script.js' %}"></script>
+{% endblock %}
